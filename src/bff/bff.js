@@ -1,8 +1,10 @@
+import { findUsers } from './find-users'
+import { getSession } from './session'
+import { addUser } from './add-user'
+
 export const server = {
 	async authorization(authLogin, authPassword) {
-		const users = await fetch('http://localhost:3000/users').then((data) =>
-			data.json(),
-		)
+		const users = await findUsers()
 
 		const user = users.find((user) => user.login === authLogin) // simply user?
 
@@ -20,18 +22,28 @@ export const server = {
 			}
 		}
 
-		const session = {
-			logout() {
-				Object.keys(session).forEach((key) => delete session[key])
-			},
-			deleteComment() {
-				console.log('remove comment')
-			},
+		return {
+			error: null,
+			response: getSession(user.role_id),
 		}
+	},
+
+	async register(regLogin, regPassword) {
+		const users = await findUsers()
+
+		const user = users.find((user) => user.login === regLogin) // simply user?
+
+		if (user) {
+			return {
+				error: 'Такой пользователь уже существует',
+				response: null,
+			}
+		}
+		await addUser(regLogin, regPassword)
 
 		return {
 			error: null,
-			response: session,
+			response: getSession(user.role_id),
 		}
 	},
 }
