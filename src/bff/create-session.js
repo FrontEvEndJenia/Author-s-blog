@@ -1,10 +1,10 @@
 import { deleteComment } from './session-methods/methods'
 import { ROLES } from '../constants/roles'
 
-export const getSession = (role) => {
+export const createSession = (role) => {
 	const session = {
 		logout() {
-			Object.keys(getSession).forEach((key) => delete getSession[key])
+			Object.keys(createSession).forEach((key) => delete createSession[key])
 		},
 	}
 

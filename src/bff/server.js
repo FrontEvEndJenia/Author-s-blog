@@ -1,12 +1,15 @@
 import { findUsers } from './find-users'
-import { getSession } from './session'
 import { addUser } from './add-user'
+import { sessions } from './sessions'
 
 export const server = {
+	async logout(session) {
+		sessions.remove(session)
+	},
 	async authorization(authLogin, authPassword) {
 		const users = await findUsers()
 
-		const user = users.find((user) => user.login === authLogin) // simply user?
+		const user = users.find((user) => user.login === authLogin)
 
 		if (!user) {
 			return {
@@ -24,7 +27,12 @@ export const server = {
 
 		return {
 			error: null,
-			response: getSession(user.role_id),
+			response: {
+				id: user.id,
+				login: user.login,
+				roleId: user.role_id,
+				session: sessions.create(user),
+			},
 		}
 	},
 
@@ -43,7 +51,12 @@ export const server = {
 
 		return {
 			error: null,
-			response: getSession(user.role_id),
+			response: {
+				id: user.id,
+				login: user.login,
+				roleId: user.role_id,
+				session: sessions.create(user),
+			},
 		}
 	},
 }

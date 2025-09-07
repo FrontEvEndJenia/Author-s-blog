@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 import { Header } from './components/Header/header'
 import { Content } from './components/Content/content'
 import { Footer } from './components/Footer/footer'
+import { AuthForm } from './pages/authorization/authorization'
 
 const AppColumn = styled.div`
 	display: flex;
@@ -14,19 +15,14 @@ const AppColumn = styled.div`
 	margin: 0 auto;
 `
 
-const H2 = styled.h2`
-	text-align: center;
-`
-
 export const Blog = () => {
 	return (
 		<AppColumn>
 			<Header />
 			<Content>
-				<H2>Контент</H2>
 				<Routes>
 					<Route path="/" element={<div>Главная страница</div>} />
-					<Route path="/login" element={<div>Авторизация</div>} />
+					<Route path="/login" element={<AuthForm />} />
 					<Route path="/register" element={<div>Регистрация</div>} />
 					<Route path="/users" element={<div>Пользователи</div>} />
 					<Route path="/post" element={<div>Новая статья</div>} />
