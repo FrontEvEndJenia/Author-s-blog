@@ -6,9 +6,13 @@ import { useState } from 'react'
 import { styled } from 'styled-components'
 import { Input } from '../../components/Input/input'
 import { Button } from '../../components/Button/button'
-import { Link, useNavigate } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
+import { AuthFormError } from '../../components/AuthError/auth-form-error'
+import { Link, Navigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { selectUserRole } from '../../selectors/select-user-role'
 import { setUser } from '../../actions/set-user'
+import { ROLES } from '../../constants/roles'
+import { useResetForm } from '../../hooks/use-reset-form'
 
 const authSchema = yup.object().shape({
 	login: yup
@@ -25,8 +29,6 @@ const authSchema = yup.object().shape({
 		.matches(/^\w+$/, 'Пароль должен быть из букв и цифр'),
 })
 export const AuthFormContainer = ({ className }) => {
-	const dispatch = useDispatch()
-
 	const {
 		register,
 		handleSubmit,
@@ -41,23 +43,27 @@ export const AuthFormContainer = ({ className }) => {
 		resolver: yupResolver(authSchema),
 	})
 
+	const roleId = useSelector(selectUserRole)
 	const [serverError, setServerError] = useState(null)
-	const navigate = useNavigate()
+	const dispatch = useDispatch()
+
+	useResetForm(reset)
 
 	const onSubmit = ({ login, password }) => {
 		server.authorization(login, password).then(({ error, response }) => {
 			if (error) {
 				setServerError(`Ошибка сервера: ${error}`)
-			} else {
-				dispatch(setUser(response))
-				reset()
-				navigate('/')
 			}
+			dispatch(setUser(response))
 		})
 	}
 
 	const formError = errors.login?.message || errors.password?.message
 	const errorMessage = serverError || formError
+
+	if (roleId !== ROLES.GUEST) {
+		return <Navigate to="/" />
+	}
 
 	return (
 		<div className={className}>
@@ -79,7 +85,7 @@ export const AuthFormContainer = ({ className }) => {
 						},
 					})}
 				/>
-				{errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+				{errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
 				<Button type="submit" disabled={!!formError}>
 					Войти
 				</Button>
@@ -88,12 +94,7 @@ export const AuthFormContainer = ({ className }) => {
 		</div>
 	)
 }
-const ErrorMessage = styled.div`
-	background-color: #fcadad;
-	font-size: 18px;
-	margin: 10px 0;
-	padding: 10px;
-`
+
 const StyledLink = styled(Link)`
 	text-align: center;
 	text-decoration: underline;

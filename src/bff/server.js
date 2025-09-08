@@ -1,4 +1,4 @@
-import { findUsers } from './find-users'
+import { findUser } from './find-users'
 import { addUser } from './add-user'
 import { sessions } from './sessions'
 
@@ -7,10 +7,7 @@ export const server = {
 		sessions.remove(session)
 	},
 	async authorization(authLogin, authPassword) {
-		const users = await findUsers()
-
-		const user = users.find((user) => user.login === authLogin)
-
+		const user = await findUser(authLogin)
 		if (!user) {
 			return {
 				error: 'Такого пользователя не существует',
@@ -37,17 +34,17 @@ export const server = {
 	},
 
 	async register(regLogin, regPassword) {
-		const users = await findUsers()
+		const findedUser = await findUser(regLogin)
 
-		const user = users.find((user) => user.login === regLogin) // simply user?
-
-		if (user) {
+		if (findedUser) {
+			console.log('object')
 			return {
 				error: 'Такой пользователь уже существует',
 				response: null,
 			}
 		}
-		await addUser(regLogin, regPassword)
+
+		const user = await addUser(regLogin, regPassword)
 
 		return {
 			error: null,

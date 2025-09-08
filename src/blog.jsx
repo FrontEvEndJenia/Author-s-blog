@@ -4,6 +4,7 @@ import { Header } from './components/Header/header'
 import { Content } from './components/Content/content'
 import { Footer } from './components/Footer/footer'
 import { AuthForm } from './pages/authorization/authorization'
+import { RegForm } from './pages/registration/registration'
 
 const AppColumn = styled.div`
 	display: flex;
@@ -23,7 +24,7 @@ export const Blog = () => {
 				<Routes>
 					<Route path="/" element={<div>Главная страница</div>} />
 					<Route path="/login" element={<AuthForm />} />
-					<Route path="/register" element={<div>Регистрация</div>} />
+					<Route path="/register" element={<RegForm />} />
 					<Route path="/users" element={<div>Пользователи</div>} />
 					<Route path="/post" element={<div>Новая статья</div>} />
 					<Route path="/post/:postId" element={<div>Статья</div>} />
