@@ -11,4 +11,8 @@ const IconContainer = ({ className, id }) => {
 export const Icon = styled(IconContainer)`
 	font-size: ${({ size = '20px' }) => size};
 	margin: ${({ margin = '0' }) => margin};
+	color: ${({ disabled }) => (disabled ? '#ccc' : '#000')};
+	&: hover {
+		cursor: pointer;
+	}
 `

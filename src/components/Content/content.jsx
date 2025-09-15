@@ -1,5 +1,17 @@
 import styled from 'styled-components'
 
-export const Content = styled.div`
-	padding: 120px 0;
+const Div = styled.div`
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 `
+
+export const Content = ({ children, error }) =>
+	error ? (
+		<Div>
+			<h2>Error!</h2>
+			<div>{error}</div>
+		</Div>
+	) : (
+		children
+	)

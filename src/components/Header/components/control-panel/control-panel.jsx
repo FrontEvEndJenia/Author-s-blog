@@ -15,11 +15,6 @@ const RightPanel = styled.div`
 	justify-content: flex-end;
 	align-items: center;
 `
-const StyledDiv = styled.div`
-	&: hover {
-		cursor: pointer;
-	}
-`
 const LoginDiv = styled.div`
 	font-size: 18px;
 	font-weight: 500;
@@ -44,19 +39,14 @@ const ControlPanelContainer = ({ className }) => {
 				) : (
 					<>
 						<LoginDiv>{login}</LoginDiv>
-						<StyledDiv onClick={() => dispatch(logout(session))}>
-							<Link to="/">
-								<Icon id="fa-sign-out" margin="0 0 8px 10px" />
-							</Link>
-						</StyledDiv>
+						<div onClick={() => dispatch(logout(session))}>
+							<Icon id="fa-sign-out" margin="0 0 8px 10px" />
+						</div>
 					</>
 				)}
 			</RightPanel>
 			<RightPanel>
-				<StyledDiv onClick={() => navigate(-1)}>
-					<Icon id="fa-backward" margin="10px 0 0 0" />
-				</StyledDiv>
-
+				<Icon id="fa-backward" margin="10px 0 0 0" onClick={() => navigate(-1)} />
 				<Link to="/post">
 					<Icon id="fa-file-text-o" margin="10px 0 0 16px" />
 				</Link>
