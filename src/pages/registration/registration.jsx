@@ -60,6 +60,7 @@ export const RegFormContainer = ({ className }) => {
 				setServerError(`Ошибка сервера: ${error}`)
 			}
 			dispatch(setUser(response))
+			sessionStorage.setItem('userData', JSON.stringify(response))
 		})
 	}
 

@@ -55,6 +55,7 @@ export const AuthFormContainer = ({ className }) => {
 				setServerError(`Ошибка сервера: ${error}`)
 			}
 			dispatch(setUser(response))
+			sessionStorage.setItem('userData', JSON.stringify(response))
 		})
 	}
 

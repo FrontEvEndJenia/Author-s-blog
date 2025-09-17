@@ -1,11 +1,14 @@
 import styled from 'styled-components'
 import { Routes, Route } from 'react-router-dom'
 import { Header } from './components/Header/header'
-import { Content } from './components/Content/content'
 import { Footer } from './components/Footer/footer'
 import { AuthForm } from './pages/authorization/authorization'
 import { RegForm } from './pages/registration/registration'
 import { Users } from './pages/users/users'
+import { Post } from './pages/post/post'
+import { useLayoutEffect } from 'react'
+import { useDispatch } from 'react-redux'
+import { setUser } from './actions/set-user'
 
 const AppColumn = styled.div`
 	display: flex;
@@ -17,10 +20,22 @@ const AppColumn = styled.div`
 	margin: 0 auto;
 `
 const Page = styled.div`
-	padding: 120px 0;
+	padding: 120px 0 20px;
 `
 
 export const Blog = () => {
+	const dispatch = useDispatch()
+
+	useLayoutEffect(() => {
+		const currentUserData = JSON.parse(sessionStorage.getItem('userData'))
+		if (!currentUserData) {
+			return
+		}
+		dispatch(
+			setUser({ ...currentUserData, role_id: Number(currentUserData.role_id) }),
+		)
+	}, [dispatch])
+
 	return (
 		<AppColumn>
 			<Header />
@@ -31,8 +46,8 @@ export const Blog = () => {
 					<Route path="/register" element={<RegForm />} />
 					<Route path="/users" element={<Users />} />
 					<Route path="/post" element={<div>Новая статья</div>} />
-					<Route path="/post/:postId" element={<div>Статья</div>} />
-					<Route path="*" element={<div>Ошибка</div>} />
+					<Route path="/posts/:id" element={<Post />} />
+					<Route path="*" element={<div>Ошибка какаято</div>} />
 				</Routes>
 			</Page>
 			<Footer />

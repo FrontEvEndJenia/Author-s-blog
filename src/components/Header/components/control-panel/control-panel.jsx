@@ -29,6 +29,12 @@ const ControlPanelContainer = ({ className }) => {
 	const roleId = useSelector(selectUserRole)
 	const login = useSelector(selectUserLogin)
 	const session = useSelector(selectUserSession)
+
+	const onLogout = () => {
+		dispatch(logout(session))
+		sessionStorage.removeItem('userData')
+	}
+
 	return (
 		<div className={className}>
 			<RightPanel>
@@ -39,7 +45,7 @@ const ControlPanelContainer = ({ className }) => {
 				) : (
 					<>
 						<LoginDiv>{login}</LoginDiv>
-						<div onClick={() => dispatch(logout(session))}>
+						<div onClick={onLogout}>
 							<Icon id="fa-sign-out" margin="0 0 8px 10px" />
 						</div>
 					</>
