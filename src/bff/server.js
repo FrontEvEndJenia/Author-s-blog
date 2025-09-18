@@ -7,6 +7,7 @@ import { updateUserRole } from './operations/update-user-role'
 import { removeUser } from './operations/remove-user'
 import { fetchPost } from './operations/fetch-post'
 import { addPostComment } from './operations/add-comment'
+import { removePostComment } from './operations/remove-post-comment'
 
 export const server = {
 	register,
@@ -18,4 +19,5 @@ export const server = {
 	removeUser,
 	fetchPost,
 	addPostComment,
+	removePostComment,
 }

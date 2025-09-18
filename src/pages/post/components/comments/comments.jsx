@@ -31,9 +31,10 @@ const CommentsContainer = ({ className, comments, postId }) => {
 			</div>
 
 			<div className="comments">
-				{comments.map(({ id, author, content, published_at }) => (
+				{comments.map(({ post_id, id, author, content, published_at }) => (
 					<Comment
 						key={id}
+						postId={post_id}
 						id={id}
 						authLogin={author}
 						content={content}

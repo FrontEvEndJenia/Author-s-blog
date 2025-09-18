@@ -1,13 +1,35 @@
 import styled from 'styled-components'
 import { Icon } from '../../../../../../components/Icon/icon'
+import { useDispatch } from 'react-redux'
+import { removeCommentAsync } from '../../../../../../actions/remove-comment-async'
+import { useServerRequest } from '../../../../../../hooks/use-server-request'
+import { openModal } from '../../../../../../actions/open-modal'
+import { CLOSE_MODAL } from '../../../../../../actions/close-modal'
 
 const CommentContainer = ({
 	className,
-	/*id,*/
+	postId,
+	id,
 	authLogin,
 	published_at,
 	content,
 }) => {
+	const dispatch = useDispatch()
+	const requestServer = useServerRequest()
+
+	const onCommentRemove = (id) => {
+		dispatch(
+			openModal({
+				text: 'Вы действительно хотите удалить комментарий?',
+				onConfirm: () => {
+					dispatch(removeCommentAsync(postId, id, requestServer))
+					dispatch(CLOSE_MODAL)
+				},
+				onCancel: () => dispatch(CLOSE_MODAL),
+			}),
+		)
+	}
+
 	return (
 		<div className={className}>
 			<div className="comment">
@@ -23,7 +45,7 @@ const CommentContainer = ({
 				</div>
 				<div className="content-text">{content}</div>
 			</div>
-			<div>
+			<div onClick={() => onCommentRemove(id)}>
 				<Icon id="fa-trash-o" margin="0 0 0 13px" />
 			</div>
 		</div>

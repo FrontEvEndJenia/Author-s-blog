@@ -9,6 +9,7 @@ import { Post } from './pages/post/post'
 import { useLayoutEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { setUser } from './actions/set-user'
+import { Modal } from './components/Modal/modal'
 
 const AppColumn = styled.div`
 	display: flex;
@@ -51,6 +52,7 @@ export const Blog = () => {
 				</Routes>
 			</Page>
 			<Footer />
+			<Modal />
 		</AppColumn>
 	)
 }
