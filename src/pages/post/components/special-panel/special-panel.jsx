@@ -28,13 +28,14 @@ const SpecialPanelContainer = ({ className, id, published_at, editButton }) => {
 	return (
 		<div className={className}>
 			<div className="published-at">
-				<Icon id="fa-calendar-o" margin=" 0 10px 0 0" />
+				{published_at && <Icon id="fa-calendar-o" />}
 				{published_at}
 			</div>
+
 			<div className="buttons">
 				{editButton}
 				<div onClick={() => onPostRemove(id)}>
-					<Icon id="fa-trash-o" />
+					{published_at && <Icon id="fa-trash-o" />}
 				</div>
 			</div>
 		</div>

@@ -17,17 +17,21 @@ const PostContainer = ({ className }) => {
 	const params = useParams()
 	const requestServer = useServerRequest()
 	const isEditing = useMatch('/posts/:id/edit') !== null
+	const isCreating = useMatch('/post') !== null
 
 	useLayoutEffect(() => {
 		dispatch(RESET_POST_DATA)
-	}, [dispatch])
+	}, [dispatch, isCreating])
 
 	useEffect(() => {
+		if (isCreating) {
+			return
+		}
 		dispatch(loadPostAsync(requestServer, params.id))
-	}, [requestServer, dispatch, params.id])
+	}, [requestServer, dispatch, params.id, isCreating])
 	return (
 		<div className={className}>
-			{isEditing ? (
+			{isEditing || isCreating ? (
 				<PostForm post={post} />
 			) : (
 				<>

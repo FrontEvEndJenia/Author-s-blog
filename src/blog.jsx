@@ -46,7 +46,7 @@ export const Blog = () => {
 					<Route path="/login" element={<AuthForm />} />
 					<Route path="/register" element={<RegForm />} />
 					<Route path="/users" element={<Users />} />
-					<Route path="/post" element={<div>Новая статья</div>} />
+					<Route path="/post" element={<Post />} />
 					<Route path="/posts/:id" element={<Post />} />
 					<Route path="/posts/:id/edit" element={<Post />} />
 					<Route path="*" element={<div>Ошибка какаято</div>} />

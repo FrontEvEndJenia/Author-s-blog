@@ -7,37 +7,58 @@ import { useDispatch } from 'react-redux'
 import { savePostAsync } from '../../../../actions/save-post-async'
 import { useNavigate } from 'react-router-dom'
 import { useServerRequest } from '../../../../hooks/use-server-request'
+import { useState } from 'react'
+import { useLayoutEffect } from 'react'
 
 const PostFormContainer = ({
 	className,
 	post: { id, title, image_url, content, published_at },
 }) => {
-	const imageRef = useRef(null)
-	const titleRef = useRef(null)
+	const [imageUrlValue, setImageUrlValue] = useState(image_url)
+	const [titleValue, setTitleValue] = useState(title)
 	const contentRef = useRef(null)
 	const dispatch = useDispatch()
 	const navigate = useNavigate()
 	const requestServer = useServerRequest()
 
+	useLayoutEffect(() => {
+		setImageUrlValue(image_url)
+		setTitleValue(title)
+	}, [image_url, title])
+
 	const onSave = () => {
-		if (imageRef.current.value) {
-			image_url = imageRef.current.value
-		}
-		if (titleRef.current.value) {
-			title = titleRef.current.value
-		}
 		if (contentRef.current.innerText) {
 			content = contentRef.current.innerText
 		}
-		dispatch(savePostAsync(requestServer, { id, image_url, title, content })).then(
-			() => navigate(`/posts/${id}`),
-		)
+		dispatch(
+			savePostAsync(requestServer, {
+				id,
+				image_url: imageUrlValue,
+				title: titleValue,
+				content,
+			}),
+		).then(({ id }) => navigate(`/posts/${id}`))
+	}
+
+	const onImageUrlChange = ({ target }) => {
+		setImageUrlValue(target.value)
+	}
+	const onTitleChange = ({ target }) => {
+		setTitleValue(target.value)
 	}
 
 	return (
 		<div className={className}>
-			<Input ref={imageRef} defaultValue={image_url} placeholder="Изображение..." />
-			<Input ref={titleRef} defaultValue={title} placeholder="Заголовок..." />
+			<Input
+				value={imageUrlValue}
+				onChange={onImageUrlChange}
+				placeholder="Изображение..."
+			/>
+			<Input
+				value={titleValue}
+				onChange={onTitleChange}
+				placeholder="Заголовок..."
+			/>
 			<SpecialPanel
 				id={id}
 				margin="20px 0 20px 0"
@@ -67,6 +88,8 @@ export const PostForm = styled(PostFormContainer)`
 	}
 
 	& .post-text {
+		min-height: 80px;
+		border: 1px solid #ccc;
 		font-size: 18px;
 		white-space: pre-line;
 	}

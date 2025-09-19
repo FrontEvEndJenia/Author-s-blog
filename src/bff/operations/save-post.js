@@ -1,4 +1,5 @@
 import { updatePost } from '../api/update-post'
+import { addPost } from '../api/add-post'
 import { ROLES } from '../constants/roles'
 import { sessions } from '../../bff/sessions'
 
@@ -13,10 +14,11 @@ export const savePost = async (hash, newPostData) => {
 			response: null,
 		}
 	}
-	const updatedPost = await updatePost(newPostData)
+	const savedPost =
+		newPostData.id === '' ? await addPost(newPostData) : await updatePost(newPostData)
 
 	return {
 		error: null,
-		response: updatedPost,
+		response: savedPost,
 	}
 }
