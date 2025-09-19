@@ -1,24 +1,31 @@
 import styled from 'styled-components'
 import { Icon } from '../../../../components/Icon/icon'
+import { Input } from '../../../../components/Input/input'
+import { SpecialPanel } from '../special-panel/special-panel'
+import { useNavigate } from 'react-router-dom'
 
 const PostContentContainer = ({
 	className,
-	post: { /*id,*/ title, image_url, content, published_at },
+	post: { id, title, image_url, content, published_at },
 }) => {
+	const navigate = useNavigate()
 	return (
 		<div className={className}>
 			<img src={image_url} alt={title} />
 			<h2>{title}</h2>
-			<div className="special-panel">
-				<div className="published-at">
-					<Icon id="fa-calendar-o" margin=" 0 10px 0 0" />
-					{published_at}
-				</div>
-				<div className="buttons">
-					<Icon id="fa-pencil-square-o" margin=" 0 5px 0 20px" />
-					<Icon id="fa-trash-o" />
-				</div>
-			</div>
+			<SpecialPanel
+				margin="20px 0 20px 0"
+				published_at={published_at}
+				editButton={
+					<div
+						onClick={() => {
+							navigate(`/posts/${id}/edit`)
+						}}
+					>
+						<Icon id="fa-pencil-square-o" margin=" 0 5px 0 20px" />
+					</div>
+				}
+			/>
 			<div className="post-text">{content}</div>
 		</div>
 	)
@@ -30,29 +37,8 @@ export const PostContent = styled(PostContentContainer)`
 		margin: 0 20px 10px 0;
 	}
 
-	& .special-panel {
-		display: flex;
-		justify-content: space-between;
-		margin: -10px 0 20px 0;
-		font-size: 18px;
-	}
-
-	& .published-at {
-		display: flex;
-	}
-
-	& i {
-		font-size: 18px;
-		position: relative;
-		top: -1px;
-	}
-
-	& .buttons {
-		display: flex;
-		font-size: 18px;
-	}
-
 	& .post-text {
 		font-size: 18px;
+		white-space: pre-line;
 	}
 `
