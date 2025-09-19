@@ -39,6 +39,7 @@ const PostFormContainer = ({
 			<Input ref={imageRef} defaultValue={image_url} placeholder="Изображение..." />
 			<Input ref={titleRef} defaultValue={title} placeholder="Заголовок..." />
 			<SpecialPanel
+				id={id}
 				margin="20px 0 20px 0"
 				published_at={published_at}
 				editButton={

@@ -9,6 +9,7 @@ import { fetchPost } from './operations/fetch-post'
 import { addPostComment } from './operations/add-comment'
 import { removePostComment } from './operations/remove-post-comment'
 import { savePost } from './operations/save-post'
+import { removePost } from './operations/remove-post'
 
 export const server = {
 	register,
@@ -22,4 +23,5 @@ export const server = {
 	addPostComment,
 	removePostComment,
 	savePost,
+	removePost,
 }

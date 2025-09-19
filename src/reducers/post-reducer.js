@@ -17,6 +17,9 @@ export const postReducer = (state = initialState, action) => {
 				...action.payload,
 			}
 
+		case ACTION_TYPE.RESET_POST_DATA:
+			return initialState
+
 		default:
 			return state
 	}

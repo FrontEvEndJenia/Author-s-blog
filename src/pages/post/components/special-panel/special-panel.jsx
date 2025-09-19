@@ -1,7 +1,30 @@
 import { styled } from 'styled-components'
 import { Icon } from '../../../../components/Icon/icon'
+import { useDispatch } from 'react-redux'
+import { openModal } from '../../../../actions/open-modal'
+import { CLOSE_MODAL } from '../../../../actions/close-modal'
+import { removePostAsync } from '../../../../actions/remove-post-async'
+import { useServerRequest } from '../../../../hooks/use-server-request'
+import { useNavigate } from 'react-router-dom'
 
-const SpecialPanelContainer = ({ className, published_at, editButton }) => {
+const SpecialPanelContainer = ({ className, id, published_at, editButton }) => {
+	const dispatch = useDispatch()
+	const requestServer = useServerRequest()
+	const navigate = useNavigate()
+
+	const onPostRemove = (id) => {
+		dispatch(
+			openModal({
+				text: 'Вы действительно хотите удалить статью?',
+				onConfirm: () => {
+					dispatch(removePostAsync(id, requestServer)).then(() => navigate('/'))
+					dispatch(CLOSE_MODAL)
+				},
+				onCancel: () => dispatch(CLOSE_MODAL),
+			}),
+		)
+	}
+
 	return (
 		<div className={className}>
 			<div className="published-at">
@@ -10,7 +33,9 @@ const SpecialPanelContainer = ({ className, published_at, editButton }) => {
 			</div>
 			<div className="buttons">
 				{editButton}
-				<Icon id="fa-trash-o" />
+				<div onClick={() => onPostRemove(id)}>
+					<Icon id="fa-trash-o" />
+				</div>
 			</div>
 		</div>
 	)

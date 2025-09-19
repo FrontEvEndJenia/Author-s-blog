@@ -14,6 +14,7 @@ const PostContentContainer = ({
 			<img src={image_url} alt={title} />
 			<h2>{title}</h2>
 			<SpecialPanel
+				id={id}
 				margin="20px 0 20px 0"
 				published_at={published_at}
 				editButton={

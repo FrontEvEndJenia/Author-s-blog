@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useParams } from 'react-router-dom'
 import styled from 'styled-components'
 import { PostContent } from './components/post-content/post-content'
 import { Comments } from './components/comments/comments'
 import { loadPostAsync } from '../../actions/load-post-async'
+import { RESET_POST_DATA } from '../../actions/reset-post-data'
 import { useServerRequest } from '../../hooks/use-server-request'
 import { selectPost } from '../../selectors/select-post'
 import { useMatch } from 'react-router-dom'
@@ -16,6 +17,10 @@ const PostContainer = ({ className }) => {
 	const params = useParams()
 	const requestServer = useServerRequest()
 	const isEditing = useMatch('/posts/:id/edit') !== null
+
+	useLayoutEffect(() => {
+		dispatch(RESET_POST_DATA)
+	}, [dispatch])
 
 	useEffect(() => {
 		dispatch(loadPostAsync(requestServer, params.id))
