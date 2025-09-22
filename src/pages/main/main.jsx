@@ -1,16 +1,23 @@
 import styled from 'styled-components'
 import { useEffect, useState } from 'react'
 import { useServerRequest } from '../../hooks/use-server-request'
-import { PostCard } from './components/post-card'
+import { PostCard } from './components/post-card/post-card'
+import { Pagination } from './components/pagination/pagination'
+import { PAGINATION_LIMIT } from '../../constants/pagination-limit'
 
 const MainContainer = ({ className }) => {
 	const requestServer = useServerRequest()
 	const [posts, setPosts] = useState([])
+	const [page, setPage] = useState(1)
+	const [lastPage, setLastPage] = useState(1)
+
 	useEffect(() => {
-		requestServer('fetchPosts').then((posts) => {
+		requestServer('fetchPosts', page, PAGINATION_LIMIT, setLastPage).then((posts) => {
 			setPosts(posts.response)
 		})
-	}, [requestServer])
+	}, [requestServer, page])
+
+	console.log(posts)
 	return (
 		<div className={className}>
 			<div className="post-list">
@@ -25,6 +32,9 @@ const MainContainer = ({ className }) => {
 					/>
 				))}
 			</div>
+			{lastPage > 1 && (
+				<Pagination page={page} setPage={setPage} lastPage={lastPage} />
+			)}
 		</div>
 	)
 }

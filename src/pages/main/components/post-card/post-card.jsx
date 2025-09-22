@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { Icon } from '../../../components/Icon/icon'
+import { Icon } from '../../../../components/Icon/icon'
 import { Link } from 'react-router-dom'
 
 const PostCardContainer = ({
