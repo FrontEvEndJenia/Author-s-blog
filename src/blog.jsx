@@ -10,6 +10,7 @@ import { useLayoutEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { setUser } from './actions/set-user'
 import { Modal } from './components/Modal/modal'
+import { Main } from './pages/main/main'
 
 const AppColumn = styled.div`
 	display: flex;
@@ -42,7 +43,7 @@ export const Blog = () => {
 			<Header />
 			<Page>
 				<Routes>
-					<Route path="/" element={<div>Главная страница</div>} />
+					<Route path="/" element={<Main />} />
 					<Route path="/login" element={<AuthForm />} />
 					<Route path="/register" element={<RegForm />} />
 					<Route path="/users" element={<Users />} />
