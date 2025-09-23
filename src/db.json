@@ -170,17 +170,5 @@
       "content": "dffffffff"
     }
   ],
-  "sessions": [
-    {
-      "id": "b962",
-      "hash": "527015190381596720925472254748456180",
-      "user": {
-        "id": "1",
-        "login": "Kirill",
-        "password": "q1234",
-        "registeredAt": "2021-05-06",
-        "roleId": "0"
-      }
-    }
-  ]
+  "sessions": []
 }

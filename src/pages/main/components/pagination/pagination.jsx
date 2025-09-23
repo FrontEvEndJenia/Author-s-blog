@@ -2,7 +2,6 @@ import styled from 'styled-components'
 import { Button } from '../../../../components/Button/button'
 
 const PaginationContainer = ({ className, page, setPage, lastPage }) => {
-	console.log(lastPage)
 	return (
 		<div className={className}>
 			<Button disabled={page === 1} onClick={() => setPage(1)}>
