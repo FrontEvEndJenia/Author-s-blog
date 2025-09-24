@@ -6,12 +6,10 @@ const Div = styled.div`
 	align-items: center;
 `
 
-export const Content = ({ children, error }) =>
-	error ? (
+export const Error = ({ error }) =>
+	error && (
 		<Div>
 			<h2>Error!</h2>
 			<div>{error}</div>
 		</Div>
-	) : (
-		children
 	)

@@ -11,6 +11,8 @@ import { useDispatch } from 'react-redux'
 import { setUser } from './actions/set-user'
 import { Modal } from './components/Modal/modal'
 import { Main } from './pages/main/main'
+import { Error } from './components/Error/error'
+import { ERROR } from './constants/error'
 
 const AppColumn = styled.div`
 	display: flex;
@@ -50,7 +52,7 @@ export const Blog = () => {
 					<Route path="/post" element={<Post />} />
 					<Route path="/posts/:id" element={<Post />} />
 					<Route path="/posts/:id/edit" element={<Post />} />
-					<Route path="*" element={<div>Ошибка какаято</div>} />
+					<Route path="*" element={<Error error={ERROR.PAGE_NOT_EXIST} />} />
 				</Routes>
 			</Page>
 			<Footer />

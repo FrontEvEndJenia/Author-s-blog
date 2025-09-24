@@ -1,10 +1,13 @@
+import { useEffect, useState } from 'react'
+import { useSelector } from 'react-redux'
 import styled from 'styled-components'
 import { UserRow } from './components/user-row'
 import { TableRow } from './components/table-row'
 import { useServerRequest } from '../../hooks/use-server-request'
-import { useEffect, useState } from 'react'
-import { Content } from '../../components/Content/content'
+import { PrivateContent } from '../../components/PrivateContent/private-content'
 import { ROLES } from '../../bff/constants/roles'
+import { checkAccess } from '../../utils/check-access'
+import { selectUserRole } from '../../selectors/select-user-role'
 
 const UsersContainer = ({ className }) => {
 	const [users, setUsers] = useState([])
@@ -12,8 +15,12 @@ const UsersContainer = ({ className }) => {
 	const [updateFlag, setUpdateFlag] = useState(false)
 	const [errorMessage, setErrorMessage] = useState(null)
 	const requestServer = useServerRequest()
+	const userRole = useSelector(selectUserRole)
 
 	useEffect(() => {
+		if (!checkAccess([ROLES.ADMIN], userRole)) {
+			return
+		}
 		Promise.all([requestServer('fetchUsers'), requestServer('fetchRoles')]).then(
 			([userRes, rolesRes]) => {
 				if (userRes.error || rolesRes.error) {
@@ -24,9 +31,12 @@ const UsersContainer = ({ className }) => {
 				setRoles(rolesRes.response)
 			},
 		)
-	}, [requestServer, updateFlag])
+	}, [requestServer, updateFlag, userRole])
 
 	const onUserRemove = (userId) => {
+		if (!checkAccess([ROLES.ADMIN], userRole)) {
+			return
+		}
 		requestServer('removeUser', userId).then(() => {
 			setUpdateFlag(!updateFlag)
 		})
@@ -34,7 +44,7 @@ const UsersContainer = ({ className }) => {
 
 	return (
 		<div className={className}>
-			<Content error={errorMessage}>
+			<PrivateContent access={[ROLES.ADMIN]} serverError={errorMessage}>
 				<h2>Пользователи</h2>
 				<div>
 					<TableRow>
@@ -56,7 +66,7 @@ const UsersContainer = ({ className }) => {
 						/>
 					))}
 				</div>
-			</Content>
+			</PrivateContent>
 		</div>
 	)
 }

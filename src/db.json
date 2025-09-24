@@ -168,7 +168,40 @@
       "post_id": "5322",
       "published_at": "22.09.2025",
       "content": "dffffffff"
+    },
+    {
+      "id": "54f0",
+      "author": "Kirill",
+      "post_id": "",
+      "published_at": "23.09.2025",
+      "content": ";kijlkj"
+    },
+    {
+      "id": "49aa",
+      "author": "Dima",
+      "post_id": "005",
+      "published_at": "24.09.2025",
+      "content": "fdghsfdg"
+    },
+    {
+      "id": "6963",
+      "author": "Dima",
+      "post_id": "004",
+      "published_at": "24.09.2025",
+      "content": "fgsdfhgsfdghfsdghfg"
     }
   ],
-  "sessions": []
+  "sessions": [
+    {
+      "id": "781f",
+      "hash": "186126050103333828822371742717223242",
+      "user": {
+        "id": "2f15",
+        "login": "Dima",
+        "password": "qweqwe",
+        "registeredAt": "08.09.2025",
+        "roleId": "1"
+      }
+    }
+  ]
 }
