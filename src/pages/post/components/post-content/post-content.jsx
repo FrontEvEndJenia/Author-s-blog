@@ -1,6 +1,5 @@
 import styled from 'styled-components'
 import { Icon } from '../../../../components/Icon/icon'
-import { Input } from '../../../../components/Input/input'
 import { SpecialPanel } from '../special-panel/special-panel'
 import { useNavigate } from 'react-router-dom'
 

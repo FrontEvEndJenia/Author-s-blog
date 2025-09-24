@@ -35,6 +35,7 @@ export const Pagination = styled(PaginationContainer)`
 	& .current-page {
 		width: 100%;
 		height: 32px;
+		margin: 0 5px;
 		font-size: 20px;
 		font-weight: 500;
 		line-height: 26px;

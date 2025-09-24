@@ -1,16 +1,21 @@
 import { styled } from 'styled-components'
+import { useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
 import { Icon } from '../../../../components/Icon/icon'
-import { useDispatch } from 'react-redux'
 import { openModal } from '../../../../actions/open-modal'
 import { CLOSE_MODAL } from '../../../../actions/close-modal'
 import { removePostAsync } from '../../../../actions/remove-post-async'
 import { useServerRequest } from '../../../../hooks/use-server-request'
-import { useNavigate } from 'react-router-dom'
+import { ROLES } from '../../../../constants/roles'
+import { selectUserRole } from '../../../../selectors/select-user-role'
+import { checkAccess } from '../../../../utils/check-access'
 
 const SpecialPanelContainer = ({ className, id, published_at, editButton }) => {
 	const dispatch = useDispatch()
 	const requestServer = useServerRequest()
 	const navigate = useNavigate()
+	const roleId = useSelector(selectUserRole)
+	const isAdmin = checkAccess(ROLES.ADMIN, roleId)
 
 	const onPostRemove = (id) => {
 		dispatch(
@@ -31,13 +36,14 @@ const SpecialPanelContainer = ({ className, id, published_at, editButton }) => {
 				{published_at && <Icon id="fa-calendar-o" />}
 				{published_at}
 			</div>
-
-			<div className="buttons">
-				{editButton}
-				<div onClick={() => onPostRemove(id)}>
-					{published_at && <Icon id="fa-trash-o" />}
+			{isAdmin && (
+				<div className="buttons">
+					{editButton}
+					<div onClick={() => onPostRemove(id)}>
+						{published_at && <Icon id="fa-trash-o" />}
+					</div>
 				</div>
-			</div>
+			)}
 		</div>
 	)
 }

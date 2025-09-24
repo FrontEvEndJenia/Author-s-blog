@@ -6,6 +6,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { addCommentAsync } from '../../../../actions/add-comment-async'
 import { useServerRequest } from '../../../../hooks/use-server-request'
 import { selectUserLogin } from '../../../../selectors/select-user-login'
+import { ROLES } from '../../../../bff/constants/roles'
+import { selectUserRole } from '../../../../selectors/select-user-role'
 
 const CommentsContainer = ({ className, comments, postId }) => {
 	const [newComment, setNewComment] = useState('')
@@ -16,19 +18,24 @@ const CommentsContainer = ({ className, comments, postId }) => {
 		dispatch(addCommentAsync(requestServer, postId, userLogin, content))
 		setNewComment('')
 	}
+	const userRole = useSelector(selectUserRole)
+	const isGuest = userRole === ROLES.GUEST
+
 	return (
 		<div className={className}>
-			<div className="new-comment">
-				<textarea
-					name="comment"
-					value={newComment}
-					placeholder="Комментарий"
-					onChange={({ target }) => setNewComment(target.value)}
-				></textarea>
-				<div onClick={() => onNewCommentAdd(postId, userLogin, newComment)}>
-					<Icon id="fa-paper-plane-o" margin="10px 0 0 10px" />
+			{!isGuest && (
+				<div className="new-comment">
+					<textarea
+						name="comment"
+						value={newComment}
+						placeholder="Комментарий"
+						onChange={({ target }) => setNewComment(target.value)}
+					></textarea>
+					<div onClick={() => onNewCommentAdd(postId, userLogin, newComment)}>
+						<Icon id="fa-paper-plane-o" margin="10px 0 0 10px" />
+					</div>
 				</div>
-			</div>
+			)}
 
 			<div className="comments">
 				{comments.map(({ post_id, id, author, content, published_at }) => (

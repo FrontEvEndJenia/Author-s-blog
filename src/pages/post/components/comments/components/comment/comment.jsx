@@ -1,10 +1,13 @@
 import styled from 'styled-components'
 import { Icon } from '../../../../../../components/Icon/icon'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { removeCommentAsync } from '../../../../../../actions/remove-comment-async'
 import { useServerRequest } from '../../../../../../hooks/use-server-request'
 import { openModal } from '../../../../../../actions/open-modal'
 import { CLOSE_MODAL } from '../../../../../../actions/close-modal'
+import { checkAccess } from '../../../../../../utils/check-access'
+import { ROLES } from '../../../../../../bff/constants/roles'
+import { selectUserRole } from '../../../../../../selectors/select-user-role'
 
 const CommentContainer = ({
 	className,
@@ -16,6 +19,8 @@ const CommentContainer = ({
 }) => {
 	const dispatch = useDispatch()
 	const requestServer = useServerRequest()
+	const roleId = useSelector(selectUserRole)
+	const isAdminOrModerator = checkAccess([ROLES.ADMIN, ROLES.MODERATOR], roleId)
 
 	const onCommentRemove = (id) => {
 		dispatch(
@@ -45,9 +50,11 @@ const CommentContainer = ({
 				</div>
 				<div className="content-text">{content}</div>
 			</div>
-			<div onClick={() => onCommentRemove(id)}>
-				<Icon id="fa-trash-o" margin="0 0 0 13px" />
-			</div>
+			{isAdminOrModerator && (
+				<div onClick={() => onCommentRemove(id)}>
+					<Icon id="fa-trash-o" margin="0 0 0 13px" />
+				</div>
+			)}
 		</div>
 	)
 }
